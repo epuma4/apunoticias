@@ -1,0 +1,80 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: apu
+      POSTGRES_PASSWORD: apu
+      POSTGRES_DB: apunoticias
+    ports: ["54330:5432"]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6380:6379"]
+
+  opensearch:
+    image: opensearchproject/opensearch:2.17.1
+    environment:
+      discovery.type: single-node
+      DISABLE_SECURITY_PLUGIN: "true"       # solo desarrollo
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ports: ["9200:9200"]
+    volumes:
+      - osdata:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fs http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: apuminio
+      MINIO_ROOT_PASSWORD: apuminio-clave-dev
+    ports: ["9002:9000", "9003:9001"]   # puertos alternativos; no interfieren con otros MinIO
+    volumes:
+      - miniodata:/data
+
+  api:
+    build: ./backend
+    environment:
+      # Almacenamiento de imágenes (S3 compatible). En producción: S3 o Cloudflare R2.
+      S3_ENDPOINT: http://minio:9000
+      S3_BUCKET: apu-media
+      S3_ACCESS_KEY: apuminio
+      S3_SECRET_KEY: apuminio-clave-dev
+      MEDIA_PUBLIC_URL: http://localhost:9002/apu-media
+      MEDIA_MAKE_PUBLIC: "true"          # solo desarrollo: lectura pública del bucket
+      MEDIA_MAX_MB: "8"
+      DATABASE_URL: postgresql+psycopg://apu:apu@db:5432/apunoticias
+      REDIS_URL: redis://redis:6379/0
+      OPENSEARCH_URL: http://opensearch:9200
+      CORS_ORIGINS: http://localhost:8080
+      # Solo desarrollo: en producción usa valores largos y secretos (variables de entorno o un gestor de secretos).
+      JWT_SECRET: dev-secreto-cambiar-por-uno-largo-y-aleatorio
+      SESSION_MINUTES: "30"
+      ADMIN_EMAIL: admin@apunoticias.local
+      ADMIN_PASSWORD: cambia-esta-clave-123
+    ports: ["8010:8000"]   # puerto 8010 en tu PC (el 8000 está ocupado); dentro del contenedor sigue siendo 8000
+    depends_on:
+      db: {condition: service_started}
+      redis: {condition: service_started}
+      minio: {condition: service_started}
+      opensearch: {condition: service_healthy}
+
+  web:
+    image: nginx:alpine
+    ports: ["8080:80"]
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./frontend/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+
+volumes:
+  miniodata:
+  pgdata:
+  osdata:

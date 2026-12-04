@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apu Noticias</title>
+<link rel="icon" type="image/jpeg" href="/assets/logo.jpeg">
+<meta name="description" content="Noticias de actualidad de Perú y el mundo en Apu Noticias.">
+<meta name="theme-color" content="#2453a6">
+<link rel="canonical" href="http://localhost:8080/#portada">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Apu Noticias">
+<meta property="og:title" content="Apu Noticias">
+<meta property="og:description" content="Noticias de actualidad de Perú y el mundo.">
+<meta property="og:url" content="http://localhost:8080/#portada">
+<meta property="og:image" content="http://localhost:8080/assets/logo.jpeg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" id="structured-data">{"@context":"https://schema.org","@type":"WebSite","name":"Apu Noticias","url":"http://localhost:8080"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fafaf8;--surface:#ffffff;--ink:#17233b;--muted:#5f6b76;--line:#e3e5e2;--accent:#2453a6;--accent-ink:#ffffff;
+  --brand-navy:#1d3557;--brand-red:#ed1c24;--brand-blue:#2453a6;--brand-cyan:#00a9ce;--brand-yellow:#f5c400;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101619;--surface:#161e22;--ink:#eef1f2;--muted:#9aa6ae;--line:#26323a;--accent:#5fb7bd;--accent-ink:#0b1417}}
+:root[data-theme="dark"]{--bg:#101619;--surface:#161e22;--ink:#eef1f2;--muted:#9aa6ae;--line:#26323a;--accent:#5fb7bd;--accent-ink:#0b1417}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:1000;background:#fff;color:#17233b;padding:10px 14px;border-radius:4px}
+.skip-link:focus{left:8px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+.bar{display:flex;align-items:center;gap:16px;padding:14px 0}
+.menu-toggle{display:grid;place-items:center;flex:none;width:38px;height:38px;border:0;background:none;color:var(--ink);cursor:pointer}
+.menu-toggle svg{width:24px;height:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:26px;letter-spacing:-.01em}
+.logo img{width:44px;height:44px;object-fit:contain;border-radius:50%}
+.date{color:var(--muted);font-size:13px;margin-left:auto}
+.search{display:flex;align-items:center;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:0 14px;width:230px}
+.search input{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:9px 0;width:100%;outline:none}
+.search:focus-within{border-color:var(--accent)}
+.theme{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:15px}
+nav{overflow-x:auto;scrollbar-width:none}
+nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0;white-space:nowrap}
+nav a{display:block;padding:10px 12px;font-size:15px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent}
+nav a:hover{color:var(--ink)}
+nav a[aria-current="page"]{color:var(--ink);border-color:var(--accent)}
+.drawer-backdrop{position:fixed;inset:0;background:#0008;z-index:20}
+.drawer{position:fixed;inset:0 auto 0 0;width:min(320px,88vw);padding:16px;background:var(--surface);color:var(--ink);z-index:21;overflow-y:auto;box-shadow:8px 0 28px #0002;transform:translateX(-105%);transition:transform .2s ease}
+.drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.drawer-head strong{font-family:var(--serif);font-size:21px}
+.drawer-close{border:0;background:none;color:var(--muted);font-size:30px;line-height:1;cursor:pointer}
+.drawer .search{width:100%;margin:16px 0}
+.drawer-edition{margin:0 0 12px;color:var(--muted);font-size:14px}
+.drawer-edition strong{color:var(--brand-red)}
+.drawer nav{display:block}
+.drawer nav ul{display:grid;gap:0;white-space:normal}
+.drawer nav a{padding:10px 4px;border-bottom:1px solid var(--line);color:var(--ink)}
+.drawer nav a[aria-current="page"]{color:var(--accent);border-color:var(--line);font-weight:700}
+body.menu-open{overflow:hidden}
+main{padding:28px 0 56px;min-height:60vh}
+.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:32px;padding-bottom:32px;border-bottom:1px solid var(--line)}
+.topbar{display:flex;align-items:center;justify-content:flex-end;gap:14px;padding:6px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.topbar a{font-weight:600}.topbar a:hover{color:var(--brand-red)}
+.edition{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.edition strong{color:var(--brand-red)}
+.thumb{display:block;border-radius:6px;background:linear-gradient(135deg,hsl(var(--h) 38% 34%),hsl(calc(var(--h) + 30) 42% 52%));aspect-ratio:16/9;position:relative;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;position:relative;z-index:1}
+.thumb picture{display:block;width:100%;height:100%;position:relative;z-index:1}
+.thumb::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46%;background:hsl(var(--h) 40% 22% / .55);clip-path:polygon(0 100%,0 62%,22% 30%,38% 56%,58% 12%,80% 52%,100% 34%,100% 100%)}
+.cat{font-size:13px;font-weight:600;color:var(--accent)}
+.meta{font-size:13px;color:var(--muted)}
+h1,h2,h3,h4{font-family:var(--serif);margin:0;letter-spacing:-.01em}
+.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.12;margin:14px 0 10px}
+.hero p{color:var(--muted);font-size:17px;margin:0 0 10px;max-width:60ch}
+.side{display:flex;flex-direction:column}
+.side article{padding:14px 0;border-bottom:1px solid var(--line)}
+.side article:first-child{padding-top:0}.side article:last-child{border:0}
+.side h3{font-size:20px;line-height:1.25;margin:4px 0 6px}
+.newsroom{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(260px,.75fr);gap:32px;margin-top:28px}
+.latest{border-top:3px solid var(--brand-navy)}
+.latest-h{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.latest-h h2{font-size:22px}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand-red);margin-right:7px;box-shadow:0 0 0 4px color-mix(in srgb,var(--brand-red) 15%,transparent)}
+.latest-item{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.latest-time{font-size:12px;font-weight:700;color:var(--brand-red);padding-top:2px}
+.latest-item h3{font-size:18px;line-height:1.25}
+.latest-item a:hover h3{text-decoration:underline;text-underline-offset:3px}
+.ticker{display:flex;align-items:stretch;border:1px solid var(--line);border-left:4px solid var(--brand-red);border-radius:4px;overflow:hidden;background:var(--surface);margin-top:20px}
+.ticker-label{flex:none;background:var(--brand-red);color:#fff;padding:9px 12px;font-size:12px;font-weight:800;text-transform:uppercase}
+.ticker-copy{padding:9px 12px;font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sec{padding-top:32px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:20px}
+.sec-h h2{font-size:24px}
+.sec-h a{font-size:14px;color:var(--accent);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 24px}
+.card h3{font-size:20px;line-height:1.25;margin:12px 0 6px}
+.card p{margin:0 0 8px;color:var(--muted);font-size:15px}
+.card:hover h3,.side article:hover h3,.hero a:hover h1{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.ad{margin:36px 0 0;border:1px dashed var(--line);border-radius:6px;display:grid;place-items:center;height:96px;color:var(--muted);font-size:13px;background:var(--surface)}
+.ad.live{border:0;background:none;height:auto;min-height:90px;overflow:hidden}
+.linkbtn{border:0;background:none;padding:0;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.consent{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:0 8px 30px #0003;z-index:20;font-size:14px}
+.consent p{margin:0;flex:1;min-width:220px;color:var(--muted)}
+.consent div{display:flex;gap:8px}
+.consent button{border:1px solid var(--line);background:none;color:var(--ink);font:inherit;padding:8px 16px;border-radius:999px;cursor:pointer}
+.consent .yes{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.more{display:block;margin:36px auto 0;border:1px solid var(--ink);background:none;color:var(--ink);font:inherit;font-weight:500;padding:10px 24px;border-radius:999px;cursor:pointer}
+.more:hover{background:var(--ink);color:var(--bg)}
+.empty{padding:48px 0;text-align:center;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);font-family:var(--serif);font-size:22px;margin-bottom:6px}
+.sub{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:24px;margin-top:40px;display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sub h3{font-size:22px;margin-bottom:4px}.sub p{margin:0;color:var(--muted);font-size:15px}
+.sub form{display:flex;gap:8px;flex-wrap:wrap}
+.sub input{border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;padding:10px 14px;border-radius:999px;min-width:220px}
+.sub button{border:0;background:var(--accent);color:var(--accent-ink);font:inherit;font-weight:600;padding:10px 20px;border-radius:999px;cursor:pointer}
+.sub .ok{color:var(--accent);font-weight:500}
+footer{border-top:1px solid var(--line);padding:28px 0 36px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:24px}
+  .newsroom{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .date{display:none}.search{margin-left:auto;width:170px}
+}
+@media (max-width:560px){
+  .grid{grid-template-columns:1fr}
+  .bar{flex-wrap:nowrap;gap:10px}.date{display:none}.theme{margin-left:auto}
+  .logo{font-size:24px}
+}
+@media (prefers-reduced-motion:reduce){.drawer{transition:none}}
+@media (prefers-reduced-motion:no-preference){main{animation:in .3s ease-out}@keyframes in{from{opacity:.4}to{opacity:1}}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main-content">Ir al contenido principal</a>
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <span class="edition"><strong>Perú</strong> · Edición nacional</span>
+      <a href="#portada">ESPAÑOL</a>
+      <a href="mailto:contacto@apunoticias.local">Contacto</a>
+    </div>
+    <div class="bar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Abrir menú" aria-controls="menu-drawer" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <a class="logo" href="#portada" aria-label="Apu Noticias, inicio">
+        <img src="/assets/logo.jpeg" alt="">Apu Noticias
+      </a>
+      <span class="date" id="date"></span>
+      <button class="theme" id="theme" aria-label="Cambiar tema">◐</button>
+    </div>
+    <nav aria-label="Categorías"><ul id="nav"></ul></nav>
+  </div>
+</header>
+<div class="drawer-backdrop" id="menu-backdrop" hidden></div>
+<aside class="drawer" id="menu-drawer" aria-label="Menú principal" aria-hidden="true" inert>
+  <div class="drawer-head">
+    <strong>Explorar Apu Noticias</strong>
+    <button class="drawer-close" id="menu-close" type="button" aria-label="Cerrar menú">×</button>
+  </div>
+  <label class="search"><input id="q" type="search" placeholder="Buscar en todo el sitio" aria-label="Buscar noticias" autocomplete="off"></label>
+  <p class="drawer-edition">Estás leyendo: <strong>🇵🇪 Perú</strong></p>
+  <nav aria-label="Secciones"><ul id="drawer-nav"></ul></nav>
+</aside>
+<main id="main-content"><div class="wrap" id="app"></div></main>
+<footer><div class="wrap"><span>© 2026 Apu Noticias. Información al día.</span><span>Contacto · Política de privacidad · Publicidad<button class="linkbtn" id="cookie-prefs" hidden> · Cookies</button></span></div></footer>
+
+<script>
+/* ---- Configuración ----
+   API_URL vacío = mismo dominio (/api/...). Si el backend no responde, se usan datos de ejemplo. */
+const API_URL="http://localhost:8010";
+
+/* ---- Analítica (Google Analytics 4) y publicidad (Google Ad Manager) ----
+   Completa estos dos datos para activarlos. Si quedan vacíos, no se carga nada y no aparece el aviso de cookies.
+   GA_ID: ID de medición, por ejemplo "G-XXXXXXXXXX".
+   GAM_NETWORK: código de red de Ad Manager, por ejemplo "12345678". Las unidades de anuncio deben llamarse como en AD_UNITS. */
+const GA_ID="", GAM_NETWORK="";
+const AD_UNITS={1:"portada_superior",2:"portada_medio",3:"listado_inferior"};
+const CONSENT_KEY="apu_consent";
+const getConsent=()=>{try{return localStorage.getItem(CONSENT_KEY)}catch(e){return null}};
+const setConsent=v=>{try{v?localStorage.setItem(CONSENT_KEY,v):localStorage.removeItem(CONSENT_KEY)}catch(e){}};
+
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments)}
+window.googletag=window.googletag||{cmd:[]};
+let tracking=false,adsOn=false,adTimer,adSlots=[];
+
+function loadScript(src){const s=document.createElement("script");s.async=true;s.src=src;document.head.appendChild(s)}
+function track(name,params){if(tracking)gtag("event",name,params)}
+function trackPage(){track("page_view",{page_path:location.pathname+location.hash,page_title:document.title})}
+
+function startAnalytics(){
+  if(!GA_ID||tracking)return;
+  tracking=true;
+  gtag("js",new Date());
+  gtag("config",GA_ID,{send_page_view:false,anonymize_ip:true});
+  loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`);
+  trackPage();
+}
+
+function startAds(personalized){
+  if(!GAM_NETWORK||adsOn)return;
+  adsOn=true;
+  loadScript("https://securepubads.g.doubleclick.net/tag/js/gpt.js");
+  googletag.cmd.push(()=>{
+    googletag.pubads().setPrivacySettings({nonPersonalizedAds:!personalized});
+    googletag.pubads().collapseEmptyDivs();
+    googletag.enableServices();
+  });
+  refreshAds();
+}
+
+/* Se llama después de dibujar la página: define y muestra los anuncios que haya en pantalla. */
+function refreshAds(){
+  if(!adsOn)return;
+  clearTimeout(adTimer);
+  adTimer=setTimeout(()=>googletag.cmd.push(()=>{
+    if(adSlots.length)googletag.destroySlots(adSlots);
+    adSlots=[];
+    if(state.q)return; // sin anuncios mientras se escribe en el buscador
+    const map=googletag.sizeMapping()
+      .addSize([980,0],[[970,90],[728,90]]).addSize([728,0],[[728,90]]).addSize([0,0],[[320,50],[300,250]]).build();
+    document.querySelectorAll(".ad[data-unit]").forEach(el=>{
+      el.classList.add("live");el.textContent="";
+      const slot=googletag.defineSlot(`/${GAM_NETWORK}/${el.dataset.unit}`,[[970,90],[728,90],[320,50],[300,250]],el.id);
+      if(!slot)return;
+      slot.defineSizeMapping(map).addService(googletag.pubads());
+      adSlots.push(slot);
+      googletag.display(el.id);
+    });
+  }),300);
+}
+
+/* ---- Consentimiento de cookies ---- */
+function applyConsent(v){
+  const ok=v==="granted";
+  if(ok)startAnalytics();          // analítica solo si la persona acepta
+  startAds(ok);                    // sin consentimiento, anuncios no personalizados
+}
+function showBanner(){
+  const b=document.createElement("div");
+  b.className="consent";b.setAttribute("role","dialog");b.setAttribute("aria-label","Preferencias de privacidad");
+  b.innerHTML=`<p>Usamos cookies para medir el uso del sitio y mostrar publicidad. Puedes aceptarlas o dejar solo lo necesario; los anuncios seguirán apareciendo, pero sin personalizar.</p><div><button id="c-no">Solo necesarias</button><button id="c-yes" class="yes">Aceptar</button></div>`;
+  document.body.appendChild(b);
+  const decide=v=>{setConsent(v);b.remove();applyConsent(v)};
+  b.querySelector("#c-yes").onclick=()=>decide("granted");
+  b.querySelector("#c-no").onclick=()=>decide("denied");
+}
+function initPrivacy(){
+  if(!GA_ID&&!GAM_NETWORK)return;
+  const prefs=document.getElementById("cookie-prefs");
+  prefs.hidden=false;
+  prefs.onclick=()=>{setConsent(null);location.reload()}; // recarga para detener lo ya cargado y volver a preguntar
+  const c=getConsent();
+  c?applyConsent(c):showBanner();
+}
+
+const CATS=[["portada","Portada"],["ultimas","Últimas"],["politica","Política"],["economia","Economía"],["sociedad","Sociedad"],["deportes","Deportes"],["tecnologia","Tecnología"],["cultura","Cultura"],["mundo","Mundo"]];
+const HUE={politica:215,economia:165,sociedad:25,deportes:140,tecnologia:250,cultura:330,mundo:190};
+const SAMPLE=[
+["politica","El Congreso debate una reforma al sistema de contrataciones públicas","Los bloques discuten nuevas reglas de transparencia para las licitaciones del Estado.",12,"Redacción Apu"],
+["economia","El tipo de cambio cierra estable en una jornada de poca actividad","Analistas esperan que el mercado se mantenga atento a los datos de inflación del mes.",25,"Marcela Quispe"],
+["tecnologia","Una startup local lanza una plataforma para digitalizar pequeños negocios","La herramienta permite gestionar ventas, inventario y pagos desde el teléfono móvil.",40,"Diego Salas"],
+["deportes","La selección define su lista para la próxima fecha de eliminatorias","El cuerpo técnico confirmó los convocados tras una semana de entrenamientos.",55,"Redacción Apu"],
+["sociedad","Inicia la campaña de vacunación escolar en las regiones de la sierra","Más de cien centros de salud atenderán a niños y adolescentes durante las próximas semanas.",70,"Lucía Mendoza"],
+["cultura","El festival de cine andino anuncia su programación completa","Se proyectarán treinta películas de ocho países, con funciones gratuitas en plazas públicas.",90,"Renzo Ccama"],
+["mundo","Cumbre regional reúne a líderes para discutir cooperación energética","Los gobiernos buscan acuerdos para integrar redes eléctricas y reducir costos.",110,"Agencias"],
+["economia","Las exportaciones agrícolas crecen por tercer trimestre consecutivo","Los envíos de frutas y hortalizas lideran el aumento, según cifras preliminares del sector.",130,"Marcela Quispe"],
+["politica","Gobiernos regionales presentan su plan de inversión para el próximo año","El documento prioriza obras de agua potable, caminos rurales y establecimientos de salud.",150,"Redacción Apu"],
+["tecnologia","Expertos advierten sobre el aumento de fraudes en pagos digitales","Recomiendan activar la verificación en dos pasos y desconfiar de enlaces no solicitados.",180,"Diego Salas"],
+["sociedad","Vecinos reciclan más de cien toneladas de residuos en un mes","La iniciativa municipal incorpora puntos de acopio en mercados y colegios.",210,"Lucía Mendoza"],
+["deportes","El torneo local de vóley define a sus finalistas tras un partido reñido","El encuentro se resolvió en el quinto set frente a un coliseo lleno.",240,"Jorge Huamán"],
+["cultura","Una nueva exposición recorre la historia textil de los Andes","Reúne piezas de más de cinco siglos y talleres con maestras tejedoras de distintas comunidades.",300,"Renzo Ccama"],
+["mundo","Los mercados internacionales abren con ligeras alzas","Los inversionistas siguen de cerca las decisiones de los bancos centrales.",330,"Agencias"],
+["sociedad","Nuevas rutas de transporte buscan reducir los tiempos de viaje en la ciudad","El plan contempla corredores exclusivos y mejoras en paraderos durante el primer semestre.",400,"Lucía Mendoza"],
+["tecnologia","Escuelas rurales reciben conectividad satelital para clases virtuales","El programa beneficiará a más de cuatro mil estudiantes en zonas de difícil acceso.",480,"Diego Salas"],
+["deportes","Joven atleta bate el récord nacional en los mil quinientos metros","La corredora superó la marca anterior por casi dos segundos en el campeonato juvenil.",560,"Jorge Huamán"],
+["economia","Pequeñas empresas acceden a nuevas líneas de crédito con tasas reducidas","Los fondos estarán disponibles a través de entidades financieras locales desde el próximo mes.",640,"Marcela Quispe"]
+].map((a,i)=>({id:i+1,cat:a[0],title:a[1],sum:a[2],min:a[3],author:a[4],image:null}));
+
+let A=SAMPLE;
+
+/* ---- Capa de datos: backend FastAPI, con respaldo local ---- */
+async function loadArticles(){
+  try{
+    const r=await fetch(`${API_URL}/api/articulos?limit=100`);
+    if(!r.ok)throw new Error(r.status);
+    const data=await r.json();
+    if(Array.isArray(data)&&data.length)A=data.map(clean);
+  }catch(e){console.info("Backend no disponible, usando datos de ejemplo.")}
+  render();
+}
+async function searchArticles(t){
+  try{
+    const r=await fetch(`${API_URL}/api/buscar?q=${encodeURIComponent(t)}`);
+    if(!r.ok)throw new Error(r.status);
+    return (await r.json()).map(clean);
+  }catch(e){
+    const s=t.toLowerCase();
+    return A.filter(a=>(a.title+a.sum+catName(a.cat)).toLowerCase().includes(s));
+  }
+}
+
+/* ---- Utilidades ---- */
+const $=s=>document.querySelector(s), app=$("#app");
+/* El contenido llega de la redacción: se escapa antes de dibujarlo para que ningún texto se ejecute como código. */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const clean=a=>({...a,
+  title:esc(a.title),sum:esc(a.sum),author:esc(a.author),cat:esc(a.cat),
+  slug:a.slug?esc(a.slug):String(a.id),
+  published_at:a.published_at||null,
+  image:/^https?:\/\//i.test(a.image||"")?esc(a.image):null,
+  body:a.body?"<p>"+esc(a.body).split(/\n{2,}/).join("</p><p>")+"</p>":null});
+const catName=k=>(CATS.find(c=>c[0]===k)||[,k])[1];
+const ago=m=>m<60?`Hace ${m} min`:m<1440?`Hace ${Math.round(m/60)} h`:`Hace ${Math.round(m/1440)} d`;
+const thumb=a=>`<span class="thumb" style="--h:${HUE[a.cat]||200}">${a.image?`<picture><source srcset="${a.image}" type="image/webp"><img src="${a.image}" alt="${a.title}" loading="lazy" decoding="async" width="1600" height="900" style="aspect-ratio:16/9"></picture>`:""}</span>`;
+const link=a=>`#nota-${a.slug||a.id}`;
+let state={cat:"portada",q:"",shown:6,results:[]};
+
+const card=a=>`<article class="card"><a href="${link(a)}">${thumb(a)}<h3>${a.title}</h3></a><p>${a.sum}</p><div class="meta">${ago(a.min)} · ${a.author}</div></article>`;
+const ad=n=>`<div class="ad" id="gam-slot-${n}"${GAM_NETWORK&&AD_UNITS[n]?` data-unit="${AD_UNITS[n]}"`:""} aria-label="Publicidad">Espacio publicitario</div>`;
+
+const menuToggle=$("#menu-toggle"),menuDrawer=$("#menu-drawer"),menuBackdrop=$("#menu-backdrop");
+function setMenuOpen(open){
+  menuDrawer.classList.toggle("open",open);
+  menuBackdrop.hidden=!open;
+  menuToggle.setAttribute("aria-expanded",String(open));
+  menuToggle.setAttribute("aria-label",open?"Cerrar menú":"Abrir menú");
+  menuDrawer.setAttribute("aria-hidden",String(!open));
+  menuDrawer.inert=!open;
+  document.body.classList.toggle("menu-open",open);
+  if(open)$("#menu-close").focus();
+  else menuToggle.focus();
+}
+menuToggle.onclick=()=>setMenuOpen(true);
+$("#menu-close").onclick=()=>setMenuOpen(false);
+menuBackdrop.onclick=()=>setMenuOpen(false);
+$("#drawer-nav").onclick=e=>{
+  if(e.target.closest("a"))setMenuOpen(false);
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&!menuDrawer.inert)setMenuOpen(false);
+});
+
+function renderHome(){
+  if(!A.length)return `<div class="empty"><strong>Aún no hay noticias</strong>Vuelve en unos minutos.</div>`;
+  const [h,...rest]=A, side=rest.slice(0,3), shownIds=new Set([h.id,...side.map(a=>a.id)]);
+  const latest=[h,...rest].sort((a,b)=>a.min-b.min).slice(0,9);
+  const ticker=latest[0];
+  let html=`<div class="ticker"><span class="ticker-label">Último</span><a class="ticker-copy" href="${link(ticker)}">${esc(ticker.title)}</a></div>
+  <section class="hero" style="margin-top:28px"><article><a href="${link(h)}">${thumb(h)}<div style="margin-top:14px"><span class="cat">${catName(h.cat)}</span><h1>${h.title}</h1></div></a><p>${h.sum}</p><div class="meta">${ago(h.min)} · ${h.author}</div></article>
+  <div class="side">${side.map(a=>`<article><span class="cat">${catName(a.cat)}</span><a href="${link(a)}"><h3>${a.title}</h3></a><div class="meta">${ago(a.min)} · ${a.author}</div></article>`).join("")}</div></section>${ad(1)}
+  <section class="newsroom"><div class="latest"><div class="latest-h"><h2><span class="live-dot"></span>Últimas noticias</h2><a class="cat" href="#ultimas">Ver todas</a></div>
+  ${latest.map(a=>`<article class="latest-item"><time class="latest-time">${ago(a.min)}</time><div><span class="cat">${catName(a.cat)}</span><a href="${link(a)}"><h3>${a.title}</h3></a></div></article>`).join("")}</div>
+  <aside><div class="sec-h"><h2>Lo más leído</h2></div>${rest.slice(3,7).map((a,i)=>`<article style="display:grid;grid-template-columns:42px 1fr;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)"><strong style="font-family:var(--serif);font-size:30px;color:var(--brand-cyan);line-height:1">${i+1}</strong><div><span class="cat">${catName(a.cat)}</span><a href="${link(a)}"><h3 style="font-size:17px;line-height:1.25;margin-top:3px">${a.title}</h3></a></div></article>`).join("")}</aside></section>`;
+  ["politica","economia","sociedad","deportes","tecnologia","cultura","mundo"].forEach((k,i)=>{
+    const items=A.filter(a=>a.cat===k&&!shownIds.has(a.id)).slice(0,3);
+    if(!items.length)return;
+    html+=`<section class="sec"><div class="sec-h"><h2>${catName(k)}</h2><a href="#${k}">Ver todo</a></div><div class="grid">${items.map(card).join("")}</div></section>`;
+    if(i===2)html+=ad(2);
+  });
+  return html+`<section class="sub"><div><h3>Recibe el resumen del día</h3><p>Las noticias más importantes en tu correo, cada mañana.</p></div><form id="sub"><input type="email" required placeholder="Tu correo electrónico" aria-label="Correo electrónico"><button>Suscribirme</button></form></section>`;
+}
+
+function renderList(items,title){
+  if(!items.length)return `<div class="empty"><strong>Sin resultados</strong>Prueba con otra palabra o explora una categoría.</div>`;
+  const vis=items.slice(0,state.shown);
+  return `<div class="sec-h"><h2>${title}</h2><span class="meta">${items.length} notas</span></div><div class="grid">${vis.map(card).join("")}</div>${vis.length<items.length?`<button class="more" id="more">Cargar más noticias</button>`:""}${ad(3)}`;
+}
+
+function renderArticle(a){
+  const related=A.filter(x=>x.id!==a.id&&(x.cat===a.cat||x.id%3===a.id%3)).slice(0,3);
+  const fullDate=a.published_at?new Date(a.published_at).toLocaleString("es-PE",{dateStyle:"long",timeStyle:"short"}):ago(a.min);
+  return `<article style="max-width:720px;margin:0 auto"><a class="cat" href="#${a.cat}">${catName(a.cat)}</a><h1 style="font-size:clamp(30px,5vw,44px);line-height:1.12;margin:10px 0 14px">${a.title}</h1><p style="font-family:var(--serif);font-size:21px;color:var(--muted);margin:0 0 16px">${a.sum}</p><div class="meta" style="margin-bottom:20px"><time datetime="${esc(a.published_at||"")}">Por ${a.author} · ${fullDate}</time></div>${thumb(a)}<div style="font-family:var(--serif);font-size:19px;line-height:1.7;margin-top:24px">${a.body||"<p>El texto completo de la nota se mostrará aquí cuando el sitio se conecte al servidor de contenidos.</p>"}</div><p><a class="cat" href="#${a.cat}">← Volver a ${catName(a.cat)}</a></p></article>
+  ${related.length?`<section class="sec"><div class="sec-h"><h2>Noticias relacionadas</h2></div><div class="grid">${related.map(card).join("")}</div></section>`:""}`;
+}
+
+function updateArticleSeo(a){
+  const title=`${a.title} | Apu Noticias`;
+  const url=`http://localhost:8080/#nota-${a.slug||a.id}`;
+  document.title=title;
+  const set=(selector,attr,value)=>{
+    const el=document.querySelector(selector);
+    if(el&&value)el.setAttribute(attr,value);
+  };
+  set('meta[name="description"]',"content",a.sum);
+  set('meta[property="og:type"]',"content","article");
+  set('meta[property="og:title"]',"content",title);
+  set('meta[property="og:description"]',"content",a.sum);
+  set('meta[property="og:url"]',"content",url);
+  set('meta[property="og:image"]',"content",a.image||"http://localhost:8080/assets/logo.jpeg");
+  set('link[rel="canonical"]',"href",url);
+  const date=a.published_at||null;
+  document.getElementById("structured-data").textContent=JSON.stringify({
+    "@context":"https://schema.org","@type":"NewsArticle",
+    headline:a.title,description:a.sum,image:a.image?[a.image]:["http://localhost:8080/assets/logo.jpeg"],
+    datePublished:date||undefined,dateModified:date||undefined,
+    author:{"@type":"Person","name":a.author},
+    publisher:{"@type":"Organization","name":"Apu Noticias","logo":{"@type":"ImageObject","url":"http://localhost:8080/assets/logo.jpeg"}},
+    mainEntityOfPage:url
+  });
+}
+
+function resetSeo(){
+  document.title="Apu Noticias";
+  document.querySelector('meta[name="description"]').setAttribute("content","Noticias de actualidad de Perú y el mundo en Apu Noticias.");
+  document.querySelector('meta[property="og:type"]').setAttribute("content","website");
+  document.querySelector('meta[property="og:title"]').setAttribute("content","Apu Noticias");
+  document.querySelector('meta[property="og:description"]').setAttribute("content","Noticias de actualidad de Perú y el mundo.");
+  document.querySelector('meta[property="og:url"]').setAttribute("content","http://localhost:8080/#portada");
+  document.querySelector('meta[property="og:image"]').setAttribute("content","http://localhost:8080/assets/logo.jpeg");
+  document.querySelector('link[rel="canonical"]').setAttribute("href","http://localhost:8080/#portada");
+  document.getElementById("structured-data").textContent=JSON.stringify({"@context":"https://schema.org","@type":"WebSite","name":"Apu Noticias","url":"http://localhost:8080"});
+}
+
+function render(){
+  const h=location.hash.slice(1)||"portada";
+  const artKey=h.startsWith("nota-")?h.slice(5):null;
+  const art=artKey?A.find(x=>String(x.slug||x.id)===artKey||String(x.id)===artKey):null;
+  if(!h.startsWith("nota-")&&h!==state.cat){state.cat=CATS.some(c=>c[0]===h)?h:"portada";state.shown=6}
+  const links=CATS.map(([k,n])=>`<li><a href="#${k}" ${k===state.cat&&!art&&!state.q?'aria-current="page"':""}>${n}</a></li>`).join("");
+  $("#nav").innerHTML=links;
+  $("#drawer-nav").innerHTML=links;
+  if(art){app.innerHTML=renderArticle(art);updateArticleSeo(art);refreshAds();return}
+  if(h.startsWith("nota-")){resetSeo();app.innerHTML='<div class="empty"><strong>Noticia no encontrada</strong>La nota pudo haber sido retirada o publicada recientemente.</div>';return}
+  resetSeo();
+  if(state.q)app.innerHTML=renderList(state.results,`Resultados para “${esc(state.q)}”`);
+  else if(state.cat==="portada")app.innerHTML=renderHome();
+  else if(state.cat==="ultimas")app.innerHTML=renderList([...A].sort((a,b)=>a.min-b.min), "Últimas noticias");
+  else app.innerHTML=renderList(A.filter(a=>a.cat===state.cat),catName(state.cat));
+  const m=$("#more");if(m)m.onclick=()=>{state.shown+=6;render()};
+  const s=$("#sub");if(s)s.onsubmit=e=>{e.preventDefault();s.outerHTML='<p class="ok">¡Listo! Revisa tu correo para confirmar.</p>'};
+  refreshAds();
+}
+
+let timer;
+$("#q").addEventListener("input",e=>{
+  clearTimeout(timer);
+  const t=e.target.value.trim();
+  timer=setTimeout(async()=>{
+    state.q=t;state.shown=6;
+    state.results=t?await searchArticles(t):[];
+    if(t)track("search",{search_term:t});
+    render();
+    if(t)setMenuOpen(false);
+  },250);
+});
+addEventListener("hashchange",()=>{state.q="";$("#q").value="";window.scrollTo(0,0);render();trackPage()});
+$("#theme").onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue("--bg").trim()==="#101619";r.dataset.theme=d?"light":"dark"};
+$("#date").textContent=new Date().toLocaleDateString("es-PE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+render();
+loadArticles();
+initPrivacy();
+setInterval(loadArticles,5*60*1000);
+</script>
+</body>
+</html>

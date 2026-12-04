@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · Apu Noticias</title>
+<link rel="icon" type="image/jpeg" href="/assets/logo.jpeg">
+<style>
+:root{--bg:#fafaf8;--surface:#fff;--ink:#17233b;--muted:#5f6b76;--line:#e3e5e2;--accent:#2453a6;--danger:#ed1c24;
+--brand-navy:#1d3557;--brand-red:#ed1c24;--brand-blue:#2453a6;--brand-cyan:#00a9ce;--brand-yellow:#f5c400;
+--serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,"Segoe UI",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#101619;--surface:#161e22;--ink:#eef1f2;--muted:#9aa6ae;--line:#26323a;--accent:#5fb7bd;--danger:#f2877f}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.5}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 20px 56px}
+header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-family:var(--serif);font-size:26px;margin:0;margin-right:auto}
+h2{font-family:var(--serif);font-size:20px;margin:0 0 12px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:9px 12px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 16px;cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+button.danger{color:var(--danger)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;margin-bottom:24px}
+.login{max-width:380px;margin:12vh auto 0}
+.login-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:16px}
+.login-brand img{width:54px;height:54px;object-fit:contain;border-radius:50%}
+.login-brand h1{margin:0;font-family:var(--serif);font-size:26px}
+.login-actions{display:flex;justify-content:center;gap:8px;margin-top:14px;font-size:14px}
+.link-button{border:0;background:none;color:var(--accent);padding:0;cursor:pointer}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.full{margin-bottom:14px}
+.who{font-size:14px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:13px}
+.badge{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.badge.pub{color:var(--accent);border-color:var(--accent)}
+.actions{display:flex;gap:6px;white-space:nowrap}
+.actions button{padding:4px 12px;font-size:13px}
+#msg{min-height:22px;font-size:14px;margin-bottom:12px}
+.ok{color:var(--accent)}.err{color:var(--danger)}
+.hint{font-size:12px;color:var(--muted);margin-top:6px}
+dialog{border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);max-width:380px;width:92%}
+dialog::backdrop{background:#0008}
+@media (max-width:640px){.row{grid-template-columns:1fr}.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="msg" role="status"></div>
+
+  <!-- Inicio de sesión -->
+  <section id="login" class="panel login">
+    <div class="login-brand"><img src="/assets/logo.jpeg" alt=""><h1>Apu Noticias</h1></div>
+    <form id="login-form">
+      <div class="full"><label for="email">Correo</label><input id="email" type="email" required autocomplete="username"></div>
+      <div class="full"><label for="pass">Contraseña</label><input id="pass" type="password" required autocomplete="current-password"></div>
+      <button class="primary" style="width:100%">Entrar</button>
+    </form>
+    <div class="login-actions">¿No tienes cuenta? <button type="button" class="link-button" id="show-register">Crear cuenta</button></div>
+  </section>
+
+  <section id="register" class="panel login" hidden>
+    <div class="login-brand"><img src="/assets/logo.jpeg" alt=""><h1>Crear cuenta</h1></div>
+    <form id="register-form">
+      <div class="full"><label for="register-name">Nombre</label><input id="register-name" required minlength="2" maxlength="80" autocomplete="name"></div>
+      <div class="full"><label for="register-email">Correo</label><input id="register-email" type="email" required maxlength="200" autocomplete="email"></div>
+      <div class="full"><label for="register-pass">Contraseña</label><input id="register-pass" type="password" required minlength="10" maxlength="200" autocomplete="new-password"></div>
+      <div class="full"><label for="register-pass-confirm">Confirmar contraseña</label><input id="register-pass-confirm" type="password" required minlength="10" maxlength="200" autocomplete="new-password"></div>
+      <button class="primary" style="width:100%">Registrarme</button>
+    </form>
+    <div class="login-actions">¿Ya tienes cuenta? <button type="button" class="link-button" id="show-login">Iniciar sesión</button></div>
+  </section>
+
+  <!-- Panel -->
+  <div id="app" hidden>
+    <header>
+      <h1>Panel de redacción</h1>
+      <div class="who"><span id="who"></span><button id="chpass">Mi contraseña</button><button id="logout">Salir</button></div>
+    </header>
+
+    <section class="panel">
+      <h2 id="form-title">Nueva nota</h2>
+      <form id="form">
+        <div class="row">
+          <div><label for="categoria">Categoría</label><select id="categoria" required></select></div>
+          <div><label for="autor">Autor</label><input id="autor" required minlength="2" maxlength="80"></div>
+        </div>
+        <div class="full"><label for="titulo">Título</label><input id="titulo" required minlength="5" maxlength="200"></div>
+        <div class="full"><label for="resumen">Resumen</label><textarea id="resumen" rows="2" required minlength="10" maxlength="400"></textarea></div>
+        <div class="full"><label for="cuerpo">Texto completo</label><textarea id="cuerpo" rows="8"></textarea></div>
+        <div class="full">
+          <label for="imagen">Imagen de portada</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="imagen" type="url" maxlength="500" placeholder="Pega una URL o sube un archivo" style="flex:1;min-width:200px">
+            <input id="file" type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+            <button type="button" id="upload">Subir imagen</button>
+            <button type="button" id="rm-img" class="danger" hidden>Quitar</button>
+          </div>
+          <div class="hint" id="img-hint">JPG, PNG, WebP o GIF, hasta 8 MB. Se optimiza y se quitan los metadatos.</div>
+          <img id="preview" alt="Vista previa de la imagen" hidden style="margin-top:10px;max-width:280px;width:100%;border-radius:6px;border:1px solid var(--line)">
+        </div>
+        <div class="row">
+          <div><label for="estado">Estado</label><select id="estado"><option value="publicado">Publicado</option><option value="borrador">Borrador</option></select></div>
+          <div></div>
+        </div>
+        <button class="primary" type="submit">Guardar nota</button>
+        <button type="button" id="cancel" hidden>Cancelar edición</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <h2>Notas</h2>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Título</th><th class="hide-sm">Categoría</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </section>
+
+    <section class="panel" id="users-panel" hidden>
+      <h2>Usuarios</h2>
+      <form id="user-form" class="row" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr));align-items:end">
+        <div><label for="u-email">Correo</label><input id="u-email" type="email" required></div>
+        <div><label for="u-nombre">Nombre</label><input id="u-nombre" required minlength="2"></div>
+        <div><label for="u-pass">Contraseña inicial (mín. 10)</label><input id="u-pass" type="password" required minlength="10" autocomplete="new-password"></div>
+        <div><label for="u-rol">Rol</label><select id="u-rol"><option value="editor">Editor</option><option value="admin">Administrador</option></select></div>
+        <div><button class="primary">Crear usuario</button></div>
+      </form>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th>Nombre</th><th class="hide-sm">Correo</th><th>Rol</th><th>Estado</th><th></th></tr></thead>
+        <tbody id="user-rows"></tbody>
+      </table></div>
+    </section>
+  </div>
+</div>
+
+<dialog id="pw-dialog">
+  <form id="pw-form" method="dialog">
+    <h2>Cambiar contraseña</h2>
+    <div class="full"><label for="pw-old">Contraseña actual</label><input id="pw-old" type="password" required autocomplete="current-password"></div>
+    <div class="full"><label for="pw-new">Nueva contraseña (mín. 10)</label><input id="pw-new" type="password" required minlength="10" autocomplete="new-password"></div>
+    <button class="primary" value="ok">Guardar</button> <button type="button" id="pw-cancel">Cancelar</button>
+  </form>
+</dialog>
+
+<script>
+const API_URL="http://localhost:8010";
+const $=s=>document.querySelector(s);
+const CATS=[["politica","Política"],["economia","Economía"],["sociedad","Sociedad"],["deportes","Deportes"],["tecnologia","Tecnología"],["cultura","Cultura"],["mundo","Mundo"]];
+let session=null,editing=null,list=[];
+
+$("#categoria").innerHTML=CATS.map(([k,n])=>`<option value="${k}">${n}</option>`).join("");
+const say=(t,cls="")=>{const m=$("#msg");m.textContent=t;m.className=cls};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAdmin=()=>session?.usuario.rol==="admin";
+
+/* ---- Sesión (se guarda solo en esta pestaña) ---- */
+function save(s){session=s;try{s?sessionStorage.setItem("apu_session",JSON.stringify(s)):sessionStorage.removeItem("apu_session")}catch(e){}}
+function logout(msg){save(null);$("#app").hidden=true;$("#login").hidden=false;$("#pass").value="";say(msg||"","err")}
+
+async function raw(path,opts={},auth=true){
+  const h={};
+  if(!(opts.body instanceof FormData))h["Content-Type"]="application/json";
+  if(auth&&session)h.Authorization="Bearer "+session.token;
+  const r=await fetch(API_URL+path,{...opts,headers:h});
+  const data=await r.json().catch(()=>({}));
+  if(!r.ok){
+    if(r.status===401&&auth){logout("Tu sesión expiró. Vuelve a entrar.");throw new Error("sesión")}
+    throw new Error(typeof data.detail==="string"?data.detail:"Revisa los datos ingresados.");
+  }
+  return data;
+}
+async function api(path,opts){
+  // Renueva la sesión si le quedan menos de 5 minutos y la persona sigue trabajando.
+  if(session&&session.expira_en-Date.now()/1000<300){
+    try{save(await raw("/api/auth/refresh",{method:"POST"}))}catch(e){throw e}
+  }
+  return raw(path,opts);
+}
+
+/* ---- Inicio y cierre ---- */
+$("#login-form").onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    save(await raw("/api/auth/login",{method:"POST",body:JSON.stringify({email:$("#email").value,password:$("#pass").value})},false));
+    say("");start();
+  }catch(err){say(err.message,"err")}
+};
+$("#show-register").onclick=()=>{
+  $("#login").hidden=true;
+  $("#register").hidden=false;
+  say("");
+};
+$("#show-login").onclick=()=>{
+  $("#register").hidden=true;
+  $("#login").hidden=false;
+  say("");
+};
+$("#register-form").onsubmit=async e=>{
+  e.preventDefault();
+  const password=$("#register-pass").value;
+  const email=$("#register-email").value;
+  if(password!==$("#register-pass-confirm").value){say("Las contraseñas no coinciden.","err");return}
+  try{
+    await raw("/api/auth/register",{method:"POST",body:JSON.stringify({
+      nombre:$("#register-name").value,
+      email,
+      password
+    })},false);
+    $("#register-form").reset();
+    $("#register").hidden=true;
+    $("#login").hidden=false;
+    $("#email").value=email;
+    say("Cuenta creada. Ya puedes iniciar sesión.","ok");
+  }catch(err){say(err.message,"err")}
+};
+$("#logout").onclick=()=>logout("");
+
+function start(){
+  $("#login").hidden=true;$("#app").hidden=false;
+  const u=session.usuario;
+  $("#who").textContent=`${u.nombre} · ${u.rol==="admin"?"Administrador":"Editor"}`;
+  $("#autor").value=u.nombre;
+  $("#users-panel").hidden=!isAdmin();
+  load();if(isAdmin())loadUsers();
+}
+
+/* ---- Notas ---- */
+async function load(){
+  try{
+    list=await api("/api/admin/articulos");
+    $("#rows").innerHTML=list.length?list.map(a=>`<tr>
+      <td>${esc(a.title)}</td><td class="hide-sm">${esc(a.cat)}</td>
+      <td><span class="badge ${a.estado==="publicado"?"pub":""}">${esc(a.estado)}</span></td>
+      <td class="actions"><button data-edit="${a.id}">Editar</button>${isAdmin()?`<button class="danger" data-del="${a.id}">Eliminar</button>`:""}</td></tr>`).join("")
+      :`<tr><td colspan="4" style="color:var(--muted)">Todavía no hay notas.</td></tr>`;
+  }catch(e){if(e.message!=="sesión")say(e.message,"err")}
+}
+function reset(){editing=null;$("#form").reset();setImage("");$("#autor").value=session.usuario.nombre;$("#form-title").textContent="Nueva nota";$("#cancel").hidden=true}
+
+$("#form").onsubmit=async e=>{
+  e.preventDefault();
+  const body={categoria:$("#categoria").value,autor:$("#autor").value.trim(),titulo:$("#titulo").value.trim(),
+    resumen:$("#resumen").value.trim(),cuerpo:$("#cuerpo").value.trim()||null,imagen_url:$("#imagen").value.trim()||null,estado:$("#estado").value};
+  try{
+    await api(editing?`/api/admin/articulos/${editing}`:"/api/admin/articulos",{method:editing?"PUT":"POST",body:JSON.stringify(body)});
+    say(editing?"Nota actualizada.":"Nota creada.","ok");reset();load();
+  }catch(err){if(err.message!=="sesión")say(err.message,"err")}
+};
+$("#rows").onclick=async e=>{
+  const ed=e.target.dataset.edit,del=e.target.dataset.del;
+  if(ed){
+    const a=list.find(x=>x.id==ed);editing=a.id;
+    $("#categoria").value=a.cat;$("#autor").value=a.author;$("#titulo").value=a.title;$("#resumen").value=a.sum;
+    $("#cuerpo").value=a.body||"";setImage(a.image||"");$("#estado").value=a.estado;
+    $("#form-title").textContent="Editar nota";$("#cancel").hidden=false;window.scrollTo({top:0,behavior:"smooth"});
+  }
+  if(del&&confirm("¿Eliminar esta nota? No se puede deshacer.")){
+    try{await api(`/api/admin/articulos/${del}`,{method:"DELETE"});say("Nota eliminada.","ok");load()}catch(err){if(err.message!=="sesión")say(err.message,"err")}
+  }
+};
+$("#cancel").onclick=reset;
+
+/* ---- Imagen de portada ---- */
+function setImage(url){
+  $("#imagen").value=url;
+  const p=$("#preview");
+  p.hidden=!url;if(url)p.src=url;
+  $("#rm-img").hidden=!url;
+}
+$("#imagen").addEventListener("change",()=>setImage($("#imagen").value.trim()));
+$("#rm-img").onclick=()=>setImage("");
+$("#upload").onclick=()=>$("#file").click();
+$("#file").onchange=async e=>{
+  const f=e.target.files[0];e.target.value="";
+  if(!f)return;
+  if(f.size>8*1024*1024){say("La imagen supera los 8 MB.","err");return}
+  const btn=$("#upload");btn.disabled=true;btn.textContent="Subiendo…";
+  try{
+    const fd=new FormData();fd.append("file",f);
+    const r=await api("/api/admin/media",{method:"POST",body:fd});
+    setImage(r.url);say(`Imagen subida (${r.ancho}×${r.alto}).`,"ok");
+  }catch(err){if(err.message!=="sesión")say(err.message,"err")}
+  finally{btn.disabled=false;btn.textContent="Subir imagen"}
+};
+
+/* ---- Usuarios (solo administrador) ---- */
+let users=[];
+async function loadUsers(){
+  try{
+    users=await api("/api/admin/usuarios");
+    $("#user-rows").innerHTML=users.map(u=>`<tr>
+      <td>${esc(u.nombre)}</td><td class="hide-sm">${esc(u.email)}</td>
+      <td><select data-rol="${u.id}" aria-label="Rol de ${esc(u.nombre)}"${u.id===session.usuario.id?" disabled":""}>
+        <option value="editor"${u.rol==="editor"?" selected":""}>Editor</option><option value="admin"${u.rol==="admin"?" selected":""}>Administrador</option></select></td>
+      <td><span class="badge ${u.activo?"pub":""}">${u.activo?"activo":"desactivado"}</span></td>
+      <td class="actions"><button data-reset="${u.id}">Nueva contraseña</button>${u.id===session.usuario.id?"":`<button class="${u.activo?"danger":""}" data-toggle="${u.id}">${u.activo?"Desactivar":"Activar"}</button>`}</td></tr>`).join("");
+  }catch(e){if(e.message!=="sesión")say(e.message,"err")}
+}
+$("#user-form").onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    await api("/api/admin/usuarios",{method:"POST",body:JSON.stringify({email:$("#u-email").value,nombre:$("#u-nombre").value,password:$("#u-pass").value,rol:$("#u-rol").value})});
+    say("Usuario creado.","ok");$("#user-form").reset();loadUsers();
+  }catch(err){if(err.message!=="sesión")say(err.message,"err")}
+};
+async function updateUser(id,body,okMsg){
+  try{await api(`/api/admin/usuarios/${id}`,{method:"PUT",body:JSON.stringify(body)});say(okMsg,"ok");loadUsers()}
+  catch(err){if(err.message!=="sesión")say(err.message,"err");loadUsers()}
+}
+$("#user-rows").onclick=e=>{
+  const t=e.target.dataset.toggle,r=e.target.dataset.reset;
+  if(t){const u=users.find(x=>x.id==t);updateUser(t,{activo:!u.activo},u.activo?"Usuario desactivado.":"Usuario activado.")}
+  if(r){const p=prompt("Nueva contraseña para este usuario (mínimo 10 caracteres). Se cerrarán sus sesiones abiertas.");if(p)updateUser(r,{password:p},"Contraseña actualizada.")}
+};
+$("#user-rows").onchange=e=>{if(e.target.dataset.rol)updateUser(e.target.dataset.rol,{rol:e.target.value},"Rol actualizado.")};
+
+/* ---- Mi contraseña ---- */
+$("#chpass").onclick=()=>$("#pw-dialog").showModal();
+$("#pw-cancel").onclick=()=>$("#pw-dialog").close();
+$("#pw-form").onsubmit=async e=>{
+  e.preventDefault();
+  try{
+    save(await api("/api/auth/password",{method:"POST",body:JSON.stringify({actual:$("#pw-old").value,nueva:$("#pw-new").value})}));
+    $("#pw-form").reset();$("#pw-dialog").close();say("Contraseña actualizada.","ok");
+  }catch(err){if(err.message!=="sesión")say(err.message,"err")}
+};
+
+/* ---- Recuperar sesión al recargar ---- */
+try{
+  const s=JSON.parse(sessionStorage.getItem("apu_session")||"null");
+  if(s&&s.expira_en>Date.now()/1000){session=s;start()}else save(null);
+}catch(e){}
+</script>
+</body>
+</html>
